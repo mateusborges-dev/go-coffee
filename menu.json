@@ -1,0 +1,192 @@
+{
+  "_leiame": "Dados do cardápio e dos horários do site. Edite aqui; o index.html lê este arquivo. Valores em reais (ex.: 17.5 = R$ 17,50). Dias: 0 = domingo, 1 = segunda … 6 = sábado.",
+  "precos": {
+    "referencia": "cardápio de março/2025",
+    "confirmados": false,
+    "aviso": "Preços do cardápio de março/2025. Imagens meramente ilustrativas."
+  },
+  "horarios": [
+    {"rotulo": "Segunda a sábado", "dias": [1, 2, 3, 4, 5, 6], "abre": "08:30", "fecha": "20:00"},
+    {"rotulo": "Domingo", "dias": [0], "abre": "14:00", "fecha": "20:00"}
+  ],
+  "categorias": [
+    {
+      "id": "quentes",
+      "aba": "Bebidas quentes",
+      "titulo": "Bebidas Quentes",
+      "imagem": "quentes-linha.webp",
+      "posicaoImagem": "50% 60%",
+      "nota": "Servido em xícara ou copo to go.",
+      "tamanhos": ["P 80ml", "M 250ml", "G 400ml"],
+      "itens": [
+        {"nome": "Espresso GO", "descricao": "Café espresso duplo (60ml)", "precos": [{"tamanho": "P", "valor": 10}]},
+        {"nome": "Espresso Honey", "descricao": "Café espresso duplo + chantilly + mel", "precos": [{"tamanho": "P", "valor": 12}]},
+        {"nome": "Macchiato", "descricao": "Café espresso duplo + espuma de leite", "precos": [{"tamanho": "P", "valor": 12}]},
+        {"nome": "Americano", "descricao": "Café espresso duplo + água quente", "precos": [{"tamanho": "M", "valor": 11}]},
+        {"nome": "Coado Hario V60", "descricao": "Método japonês que acentua acidez e doçura natural do grão (coado na hora).", "precos": [{"tamanho": "M", "valor": 17}]},
+        {"nome": "Coado Hario V60 Microlote", "descricao": "Lotes exclusivos e limitados. Consulte o microlote disponível.", "precos": [{"tamanho": "M", "valor": 20}]},
+        {"nome": "Café Latte", "descricao": "Café espresso + leite vaporizado", "precos": [{"tamanho": "M", "valor": 14}, {"tamanho": "G", "valor": 16}]},
+        {"nome": "Café Mocha", "descricao": "Café espresso + leite vaporizado + chocolate", "precos": [{"tamanho": "M", "valor": 17.5}, {"tamanho": "G", "valor": 20}]},
+        {"nome": "Café Carmelotto", "descricao": "Café espresso + leite vaporizado + caramelo", "precos": [{"tamanho": "M", "valor": 17.5}, {"tamanho": "G", "valor": 20}]},
+        {"nome": "Ultra Mocha", "descricao": "Espresso duplo + leite vaporizado + dobro de chocolate + chantilly", "precos": [{"tamanho": "G", "valor": 23}]},
+        {"nome": "Ultra Carmelotto", "descricao": "Espresso duplo + leite vaporizado + dobro de caramelo + chantilly", "precos": [{"tamanho": "G", "valor": 23}]},
+        {"nome": "Cappuccino Italiano", "descricao": "Espresso duplo + leite vaporizado + canela (opcional)", "precos": [{"tamanho": "M", "valor": 14.5}, {"tamanho": "G", "valor": 17.5}]},
+        {"nome": "Cappuccino Brasileiro", "descricao": "Café + leite vaporizado + chocolate + canela (adoçado)", "precos": [{"tamanho": "M", "valor": 16.5}, {"tamanho": "G", "valor": 19}]},
+        {"nome": "Cappuccino Go Coffee", "descricao": "Espresso + leite vaporizado + caramelo + canela + chantilly", "precos": [{"tamanho": "G", "valor": 23}], "etiqueta": "da casa"},
+        {"nome": "Chai Latte", "descricao": "Chá preto + especiarias indianas + leite vaporizado (adoçado)", "precos": [{"tamanho": "M", "valor": 16.5}, {"tamanho": "G", "valor": 18.5}]},
+        {"nome": "Chocolate Quente", "descricao": "Chocolate quente cremoso", "precos": [{"tamanho": "M", "valor": 17}, {"tamanho": "G", "valor": 19}]},
+        {"nome": "Chocomallow Gocoffee", "descricao": "Chocolate quente cremoso + marshmallow tostado", "precos": [{"tamanho": "M", "valor": 21}, {"tamanho": "G", "valor": 23}], "etiqueta": "da casa"}
+      ]
+    },
+    {
+      "id": "gelados",
+      "aba": "Bebidas geladas",
+      "titulo": "Bebidas Geladas",
+      "imagem": "gelados-linha.webp",
+      "posicaoImagem": "50% 50%",
+      "tamanhos": ["P 400ml", "G 500ml"],
+      "itens": [
+        {"nome": "Latte Ice", "descricao": "Natural, baunilha, avelã, caramelo ou caramelo salgado. Espresso + leite + syrup + gelo.", "precos": [{"tamanho": "P", "valor": 19}, {"tamanho": "G", "valor": 21}]},
+        {"nome": "Espresso Tônica", "descricao": "Natural, romã ou cereja. Espresso duplo + água tônica + syrup + gelo.", "precos": [{"tamanho": "G", "valor": 22}]},
+        {"nome": "Americano Ice", "descricao": "Café espresso duplo + água + gelo", "precos": [{"tamanho": "G", "valor": 17}]},
+        {"nome": "Matcha", "descricao": "Chá verde + mel + gengibre. Com leite ou água (adoçado).", "precos": [{"tamanho": "G", "valor": 21.5}]},
+        {"nome": "Chai Gelado", "descricao": "Chá preto + especiarias indianas + leite + gelo (adoçado)", "precos": [{"tamanho": "G", "valor": 18.5}]},
+        {"nome": "Chá Mate", "descricao": "Natural ou limão, adoçado. Chá mate + gelo.", "precos": [{"tamanho": "G", "valor": 15}]},
+        {"nome": "Hibisco Jamaica", "descricao": "Chá natural de hibisco + gelo. Opcional syrup de limão.", "precos": [{"tamanho": "G", "valor": 15}]},
+        {"nome": "Go Soda", "descricao": "Romã, cereja, limão siciliano, maçã verde ou morango. Água com gás + syrup + gelo.", "precos": [{"tamanho": "G", "valor": 15}]},
+        {"nome": "Go Fresh!", "descricao": "Consulte opções.", "precos": [{"valor": 17.5}]},
+        {"nome": "Refrigerante", "descricao": "Consulte opções.", "precos": [{"valor": 7}]},
+        {"nome": "Água", "descricao": "Com ou sem gás.", "precos": [{"valor": 6}]}
+      ]
+    },
+    {
+      "id": "frappes",
+      "aba": "Frappes",
+      "titulo": "Frappes",
+      "imagem": "frappes.webp",
+      "posicaoImagem": "50% 45%",
+      "nota": "Base café ou creme + syrup + leite + gelo + chantilly + cobertura.",
+      "tamanhos": ["P 400ml", "G 500ml"],
+      "itens": [
+        {"nome": "Paçoca", "descricao": "Paçoca de amendoim", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}], "etiqueta": "favorito"},
+        {"nome": "Cappuccino", "descricao": "Chocolate + canela (base café)", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}], "etiqueta": "favorito"},
+        {"nome": "Vanilla Macchiato", "descricao": "Baunilha", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}], "etiqueta": "favorito"},
+        {"nome": "Chocollate", "descricao": "Chocolate", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}], "etiqueta": "favorito"},
+        {"nome": "Caramelo Salgado", "descricao": "Caramelo salgado", "precos": [{"tamanho": "G", "valor": 25}], "etiqueta": "favorito"},
+        {"nome": "Banoffee", "descricao": "Doce de leite + banana + canela", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}]},
+        {"nome": "Red", "descricao": "Morango (base creme)", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}]},
+        {"nome": "Avelã", "descricao": "Avelã + cacau", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}]},
+        {"nome": "Caramel", "descricao": "Caramelo", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}]},
+        {"nome": "Cream Chips", "descricao": "Baunilha + gotas de chocolate", "precos": [{"tamanho": "P", "valor": 22}, {"tamanho": "G", "valor": 25}]},
+        {"nome": "Frappe do Dia", "descricao": "Segunda a sexta. Consulte o barista.", "precos": [{"tamanho": "P", "valor": 19}]},
+        {"nome": "Frappe Secreto", "descricao": "Sazonal. Consulte o barista.", "precos": [{"tamanho": "G", "valor": 25}]},
+        {"nome": "Frappe Especial", "descricao": "Sazonal. Consulte o barista.", "precos": [{"tamanho": "G", "valor": 30}]}
+      ]
+    },
+    {
+      "id": "doces",
+      "aba": "Doces & salgados",
+      "titulo": "Doces & Salgados",
+      "imagem": "doces-mesa.webp",
+      "posicaoImagem": "50% 40%",
+      "grupos": [
+        {
+          "titulo": "Doces",
+          "itens": [
+            {"nome": "Cookie Go Coffee", "descricao": "Consulte sabores disponíveis", "precos": [{"tamanho": "P", "valor": 16}, {"tamanho": "G", "valor": 19}]},
+            {"nome": "Muffin", "descricao": "Consulte sabores disponíveis", "precos": [{"valor": 15}]},
+            {"nome": "Brownie", "precos": [{"valor": 16}]},
+            {"nome": "Brownie extra chocolate", "descricao": "Coberto com ultra calda de chocolate, chantilly e cacau", "precos": [{"valor": 21}]},
+            {"nome": "Brownie caramelo com paçoca", "descricao": "Coberto com calda de caramelo, chantilly e paçoca", "precos": [{"valor": 21}]}
+          ]
+        },
+        {
+          "titulo": "Salgados",
+          "itens": [
+            {"nome": "Pão de queijo", "precos": [{"valor": 9}]},
+            {"nome": "Mini pães de queijo", "descricao": "Porção com 10 unidades. Consulte disponibilidade.", "precos": [{"valor": 14}]},
+            {"nome": "Croissant Amanteigado", "precos": [{"valor": 15}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waffles",
+      "aba": "Waffles",
+      "titulo": "Waffles",
+      "imagem": "waffle-banoffee.webp",
+      "posicaoImagem": "50% 50%",
+      "grupos": [
+        {
+          "titulo": "Waffles doces",
+          "itens": [
+            {"nome": "Banoffee", "descricao": "Banana com doce de leite e chantilly, finalizado com canela", "precos": [{"valor": 21}]},
+            {"nome": "Chocolate ao Leite", "descricao": "Chocolate ao leite e chantilly, finalizado com cacau", "precos": [{"valor": 21}]},
+            {"nome": "Chocolate Branco", "descricao": "Chocolate branco e chantilly", "precos": [{"valor": 21}]},
+            {"nome": "Frutas Vermelhas", "descricao": "Calda e pedaços de frutas vermelhas e chantilly", "precos": [{"valor": 21}]},
+            {"nome": "Mel e Granola", "descricao": "Coberto com mel e granola", "precos": [{"valor": 21}]}
+          ]
+        },
+        {
+          "titulo": "Waffles salgados",
+          "itens": [
+            {"nome": "Queijo", "descricao": "Requeijão e mussarela, finalizado com mussarela maçaricada", "precos": [{"valor": 21}]},
+            {"nome": "Queijo e presunto", "descricao": "Requeijão, queijo e presunto, finalizado com mussarela maçaricada", "precos": [{"valor": 21}]},
+            {"nome": "Queijo e peito de peru", "descricao": "Requeijão, queijo e peito de peru, finalizado com mussarela maçaricada", "precos": [{"valor": 21}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confeitaria",
+      "aba": "Pop Slice & Donuts",
+      "titulo": "Pop Slice & Donuts",
+      "imagem": "pop-slice.webp",
+      "posicaoImagem": "50% 65%",
+      "nota": "Consulte opções e sabores disponíveis!",
+      "itens": [
+        {"nome": "Pop Slice — Tortas tradicionais", "descricao": "Chococake, Rainbow, Pop Italiana e mais", "precos": [{"valor": 20}]},
+        {"nome": "Pop Slice — Tortas especiais", "descricao": "Pop Berries, Chocoleite e mais", "precos": [{"valor": 23}]},
+        {"nome": "Donuts", "descricao": "Creme de avelã, doce de leite, bavarian, frutas vermelhas…", "precos": [{"valor": 18}]},
+        {"nome": "Croissant doce", "descricao": "Croissant de amêndoa e outros sabores", "precos": [{"valor": 18.5}]},
+        {"nome": "Doces especiais", "descricao": "Folhado de chocolate e outras delícias", "precos": [{"valor": 18.5}]},
+        {"nome": "Salgados especiais", "descricao": "Consulte opções e sabores disponíveis", "precos": [{"valor": 18.5}]}
+      ]
+    },
+    {
+      "id": "toast",
+      "aba": "Go Toast",
+      "titulo": "Go Toast",
+      "imagem": "go-toast.webp",
+      "posicaoImagem": "50% 60%",
+      "nota": "Escolha o pão: pão de batata ou croissant. *Consulte disponibilidade.",
+      "tamanhos": ["Pão de batata", "Croissant"],
+      "itens": [
+        {"nome": "Manteiga", "descricao": "Pão com manteiga na chapa", "precos": [{"tamanho": "Batata", "valor": 16}, {"tamanho": "Croissant", "valor": 17}]},
+        {"nome": "Queijo", "descricao": "Pão com manteiga na chapa e queijo", "precos": [{"tamanho": "Batata", "valor": 19}, {"tamanho": "Croissant", "valor": 20}]},
+        {"nome": "Mix", "descricao": "Manteiga na chapa, recheado com queijo e presunto", "precos": [{"tamanho": "Batata", "valor": 20.5}, {"tamanho": "Croissant", "valor": 22}]},
+        {"nome": "Recheados", "descricao": "Napolitano, linguiça Blumenau, queijo e peito de peru…", "precos": [{"tamanho": "Batata", "valor": 18.5}]}
+      ]
+    },
+    {
+      "id": "sanduiches",
+      "aba": "Sanduíches",
+      "titulo": "Sanduíches",
+      "imagem": "sanduiches.webp",
+      "posicaoImagem": "50% 60%",
+      "itens": [
+        {"nome": "Mediterrâneo", "descricao": "Pão com cream cheese, queijo cheddar, tomate cereja, manjericão e azeite de oliva", "precos": [{"valor": 26}]},
+        {"nome": "Pesto", "descricao": "Pão com pesto, peito de peru, queijo cheddar, rúcula e azeite de oliva", "precos": [{"valor": 26}]}
+      ]
+    }
+  ],
+  "adicionais": [
+    {"nome": "Chantilly", "valor": 4},
+    {"nome": "Marshmallow tostado", "valor": 4},
+    {"nome": "Dose de café", "valor": 4},
+    {"nome": "Cobertura", "valor": 3},
+    {"nome": "Leite sem lactose", "valor": 3},
+    {"nome": "Leite de aveia", "valor": 4},
+    {"nome": "Stroopwafel", "valor": 5}
+  ]
+}
