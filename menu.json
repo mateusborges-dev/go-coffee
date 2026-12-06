@@ -1,8 +1,8 @@
 {
   "_leiame": "Dados do cardápio e dos horários do site. Edite aqui; o index.html lê este arquivo. Valores em reais (ex.: 17.5 = R$ 17,50). Dias: 0 = domingo, 1 = segunda … 6 = sábado.",
   "precos": {
-    "referencia": "cardápio de março/2025",
-    "confirmados": false,
+    "referencia": "cardápio de março/2025 (conferido em dez/2026, sem alterações)",
+    "confirmados": true,
     "aviso": "Preços do cardápio de março/2025. Imagens meramente ilustrativas."
   },
   "horarios": [
