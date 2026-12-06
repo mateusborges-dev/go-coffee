@@ -795,7 +795,10 @@ document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",(
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const src = i => `assets/frappe/f${String(i).padStart(3,"0")}.webp`;
   const imgs = new Array(FRAMES);
-  let target = 0, current = 0, drawn = -1, raf = 0;
+  // conexão lenta ou economia de dados: carrega só parte dos quadros (o canvas usa o mais próximo)
+  const net = navigator.connection || {}, et = net.effectiveType || "";
+  const STEP = net.saveData || /2g/.test(et) ? 4 : et === "3g" ? 2 : 1; // 30, 60 ou 120 quadros
+  let target = 0, current = 0, drawn = -1, shown = -1, raf = 0;
 
   function size(){
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -804,12 +807,12 @@ document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",(
   // usa o quadro carregado mais próximo enquanto os outros ainda chegam
   function nearest(i){ for(let k=0;k<FRAMES;k++){ for(const j of [i-k,i+k]) if(imgs[j]?.complete && imgs[j].naturalWidth) return imgs[j]; } }
   function draw(i){
-    const im = nearest(i); if(!im || (i===drawn && im===imgs[i])) return;
+    const im = nearest(i); if(!im || (i===drawn && im===imgs[shown])) return;
     const s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * 1.06;
     const w = im.naturalWidth * s, h = im.naturalHeight * s;
     ctx.clearRect(0,0,cv.width,cv.height);
     ctx.drawImage(im, (cv.width - w)/2, cv.height - h + h*0.02, w, h);
-    drawn = i;
+    drawn = i; shown = imgs.indexOf(im);
   }
   function progress(){
     const r = hero.getBoundingClientRect(), total = hero.offsetHeight - (innerHeight - 74);
@@ -832,16 +835,27 @@ document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",(
     if(document.hidden){ current = target; draw(Math.round(current)); return; } // aba em segundo plano: sem rAF
     if(!raf) raf = requestAnimationFrame(tick);
   }
-  // carrega o 1º quadro primeiro, depois o resto em ordem
+  // 1º quadro já; o resto só depois do load da página, do grosso pro fino
+  // (1 a cada 16, depois 8, 4, 2, 1) pra animação inteira ficar utilizável cedo
   for(let i=0;i<FRAMES;i++){
     const im = new Image(); im.decoding = "async";
-    im.onload = () => { if(Math.abs(i - Math.round(current)) <= 2 || drawn < 0) { drawn = -1; draw(Math.round(current)); } };
+    im.onload = () => { const c = Math.round(current); if(shown < 0 || Math.abs(i - c) < Math.abs(shown - c)) { drawn = -1; draw(c); } };
     imgs[i] = im;
   }
-  imgs[0].src = src(0);
-  imgs[0].addEventListener("load", () => { for(let i=1;i<FRAMES;i++) imgs[i].src = src(i); }, {once:true});
+  const queue = [0, FRAMES-1]; // o último quadro (frappé pronto) vem cedo
+  for(let s=16; s>=STEP; s/=2) for(let i=0;i<FRAMES;i+=s) if(!queue.includes(i)) queue.push(i);
+  function pump(){ // poucos downloads por vez, com prioridade baixa, sem disputar banda com o resto da página
+    const i = queue.shift(); if(i === undefined) return;
+    const im = imgs[i]; im.fetchPriority = "low";
+    im.addEventListener("load", pump, {once:true}); im.addEventListener("error", pump, {once:true});
+    im.src = src(i);
+  }
+  function loadRest(){ queue.shift(); for(let k=0;k<4;k++) pump(); } // queue[0] é o quadro 0, já pedido
+  imgs[0].fetchPriority = "high"; imgs[0].src = src(0);
 
   if(reduce){ hero.style.height = "auto"; hero.querySelector(".hero-sticky").style.position = "relative"; current = target = FRAMES - 1; imgs[FRAMES-1].src = src(FRAMES-1); }
+  else if(document.readyState === "complete") loadRest();
+  else addEventListener("load", loadRest, {once:true});
   addEventListener("scroll", onScroll, {passive:true});
   addEventListener("resize", size);
   document.addEventListener("visibilitychange", onScroll);
