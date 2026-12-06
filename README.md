@@ -26,8 +26,15 @@ Depois acesse http://localhost:5173/.
 
 ```
 index.html          página inteira (estilos e scripts inline)
+favicon.ico         ícone da aba (navegadores antigos)
 assets/img/         fotos do cardápio e dos frappés favoritos
 assets/frappe/      120 quadros do frappé sendo montado (animação do hero)
 assets/titulo/      letras do título de chocolate
 assets/titulo.json  posição de cada letra
+assets/favicon.svg  ícone da aba; apple-touch-icon.png é o ícone no iPhone
+assets/og-image.jpg imagem da prévia do link (WhatsApp, redes sociais)
 ```
+
+## Prévia do link e Google
+
+O `<head>` tem as tags Open Graph/Twitter e um bloco JSON-LD `CafeOrCoffeeShop` com endereço, telefone e horários. Os links usam `https://mateusborges-dev.github.io/go-coffee/`; se o site ganhar um domínio próprio, troque esse endereço no `<head>`. Ao mudar horários, atualize também o JSON-LD (além da tabela e de `openState()`).
